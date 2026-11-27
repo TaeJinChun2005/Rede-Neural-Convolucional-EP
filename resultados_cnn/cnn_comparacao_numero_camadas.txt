@@ -1,0 +1,12 @@
+--- COMPARAÇÃO DO NÚMERO DE CAMADAS DE CONVOLUÇÃO E DE POOLING (FASHION MNIST) ---
+
+# Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)
+# - Arthur Jacintho de Oliveira Santos - 15635041
+# - Diogo Leonel dos Santos            - 15580980
+# - Tae Jin Chun                       - 15675241
+# - Ygor Araujo da Silva               - 15506033
+
+Arquitetura                           	in_features 	Parametros  	Melhor_Epoca  	Erro_Teste  	Acuracia_Teste(%)
+Multiclasse - 1 Bloco Conv+Pool [16]  	3136        	188990      	15            	0.077192    	89.74
+Multiclasse - 2 Blocos Conv+Pool [16, 32]	1568        	99550       	13            	0.073512    	90.32
+Multiclasse - 3 Blocos Conv+Pool [16, 32, 64]	576         	58526       	15            	0.072344    	90.47

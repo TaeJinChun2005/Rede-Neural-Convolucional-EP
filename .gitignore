@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.pyc
+files-sarajane/FASHION MNIST/
+redes-neurais-ep/
+.vscode/
+.idea/
+*.zip
+

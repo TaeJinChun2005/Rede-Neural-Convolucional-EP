@@ -1,0 +1,42 @@
+--- HIPERPARÂMETROS DA ARQUITETURA, INICIALIZAÇÃO E TREINAMENTO DA REDE NEURAL (CNN) ---
+
+# Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)
+# - Arthur Jacintho de Oliveira Santos - 15635041
+# - Diogo Leonel dos Santos            - 15580980
+# - Tae Jin Chun                       - 15675241
+# - Ygor Araujo da Silva               - 15506033
+
+--- Identificação da Tarefa e Representação de Entrada ---
+Tarefa Experimental: Multiclasse com Descritor HOG (scikit-image)
+Representação dos Dados de Entrada: Descritor HOG Espacial (36, 6, 6) em [-1, +1]
+Parâmetros do Descritor HOG (scikit-image): orientacoes=9, pixels_por_celula=(4, 4), celulas_por_bloco=(2, 2), norm='L2-Hys'
+
+--- Hiperparâmetros Finais da Arquitetura (Extrator Convolucional + Cabeçote MLP) ---
+Número de Blocos Convolucionais (Conv2d -> ELU -> MaxPool2d): 1
+  Bloco 1: Conv2d(in_channels=36, out_channels=16, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)) -> ELU -> MaxPool2d(kernel_size=2, stride=2) | Saída (C, H, W) = (16, 3, 3) | Parâmetros = 5200
+Dimensão Após Achatamento / Flatten (in_features = n): 144
+Neurônios na Camada Escondida Densa (p): 60 (Ativação: ELU)
+Neurônios na Camada de Saída Densa (m): 10 (Ativação: Sigmoid)
+Dimensão da Matriz de Pesos da Camada Escondida (V^T): (60, 144) + Bias v_0: (60,)
+Dimensão da Matriz de Pesos da Camada de Saída (W^T): (10, 60) + Bias w_0: (10,)
+Total de Parâmetros Treináveis (Kernels + Pesos Densos + Bias): 14510
+
+--- Hiperparâmetros de Inicialização e Particionamento ---
+Semente Aleatória (Python / NumPy / PyTorch): 42
+Distribuição de Inicialização dos Pesos e Kernels: Uniforme Aleatória em [-0.1, +0.1]
+Distribuição de Inicialização dos Bias: Uniforme Aleatória em [-0.1, +0.1]
+Domínio dos Atributos de Entrada: Normalizado Bipolar em [-1.0, +1.0]
+Método de Particionamento: Divisão Oficial Fashion MNIST + 10% do Treino separado para Validação
+Amostras por Subconjunto: Treinamento = 54000 | Validação = 6000 | Teste = 10000
+
+--- Configurações de Aprendizado (Backpropagation / SGD em Mini-Lotes com Momento) ---
+Modo de Atualização de Pesos: Mini-Batch SGD (Tamanho do Lote B = 64)
+Função de Custo (Erro): Erro Quadrático Médio por Padrão E_p = 0.5 * sum_k (t_k - y_k)^2
+Taxa de Aprendizagem (Alpha): 0.1
+Termo de Momento (Mu): 0.5
+Total de Épocas (Máximo): 15
+Épocas Executadas: 15 | Melhor Época (Validação): 14
+
+--- Configurações de Parada Antecipada (Early Stopping) ---
+Paciência (épocas consecutivas sem melhora na validação): 5
+Delta Mínimo (redução mínima no erro de validação): 0.0001

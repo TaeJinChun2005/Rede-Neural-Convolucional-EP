@@ -1,0 +1,13 @@
+--- AVALIAÇÃO EM VARIAÇÕES AUTORAIS DO CONJUNTO DE TESTE (CNN) ---
+
+# Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)
+# - Arthur Jacintho de Oliveira Santos - 15635041
+# - Diogo Leonel dos Santos            - 15580980
+# - Tae Jin Chun                       - 15675241
+# - Ygor Araujo da Silva               - 15506033
+
+Cenário de Teste                    	Erro_Medio  	Acuracia(%) 	Taxa_Erro(%)
+Original (Sem Perturbação)          	0.073512    	90.32       	9.68
+Ruído Gaussiano (sigma=0.25)        	0.100929    	86.60       	13.40
+Translação Espacial (+2px, +2px)    	0.260579    	66.28       	33.72
+Oclusão Central 6x6 (Cutout)        	0.209037    	73.05       	26.95

@@ -1,0 +1,9 @@
+﻿torch
+torchvision
+scikit-image
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+
