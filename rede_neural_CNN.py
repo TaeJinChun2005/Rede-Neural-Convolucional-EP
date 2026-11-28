@@ -7,10 +7,11 @@
 # Projeto: Reconhecimento de Vestuário (Fashion MNIST) utilizando Redes Neurais Convolucionais (CNN) - Convolutional Neural Network
 #
 # Integrantes do Grupo (Nome - Número USP):
-# - Arthur Jacintho de Oliveira Santos - 15635041
-# - Diogo Leonel dos Santos            - 15580980
-# - Tae Jin Chun                       - 15675241
-# - Ygor Araujo da Silva               - 15506033
+# - Tae Jin Chun          - 15675241
+# - Yago Bueno Costa      - 15526071
+# - Lucas Puga Agifu      - 15639581
+# - Rafael Vinicius Nunes - 10751960
+# - Pedro Neves Martins   - 14603311
 #-----------------------------------------------------------------------------------------------------------------
 
 import copy
@@ -134,10 +135,11 @@ dispositivo = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # Identificação oficial do grupo inserida no cabeçalho de todos os artefatos exportados (exigência do enunciado)
 CABECALHO_GRUPO = (
     "# Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)\n"
-    "# - Arthur Jacintho de Oliveira Santos - 15635041\n"
-    "# - Diogo Leonel dos Santos            - 15580980\n"
-    "# - Tae Jin Chun                       - 15675241\n"
-    "# - Ygor Araujo da Silva               - 15506033\n"
+    "# - Tae Jin Chun          - 15675241\n"
+    "# - Yago Bueno Costa      - 15526071\n"
+    "# - Lucas Puga Agifu      - 15639581\n"
+    "# - Rafael Vinicius Nunes - 10751960\n"
+    "# - Pedro Neves Martins   - 14603311\n"
 )
 
 
@@ -883,8 +885,8 @@ def salvar_historico_erros(diretorio_saida, historico):
 # VISUALIZAÇÃO GRÁFICA (CURVAS DE ERRO, ACURÁCIA E MATRIZ DE CONFUSÃO)
 # =================================================================================================================
 RODAPE_GRAFICO = (
-    "EACH-USP | ACH2016 - Arthur J. O. Santos (15635041) | Diogo L. Santos (15580980) | "
-    "Tae Jin Chun (15675241) | Ygor A. Silva (15506033)"
+    "EACH-USP | ACH2016 - Tae Jin Chun (15675241) | Yago B. Costa (15526071) | "
+    "Lucas P. Agifu (15639581) | Rafael V. Nunes (10751960) | Pedro N. Martins (14603311)"
 )
 
 

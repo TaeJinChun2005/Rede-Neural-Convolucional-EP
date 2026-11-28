@@ -3,10 +3,11 @@
 Docente: Profa. Dra. Sarajane Marques Peres
 
 Integrantes:
-- Arthur Jacintho de Oliveira Santos – 15635041
-- Diogo Leonel dos Santos – 15580980
 - Tae Jin Chun – 15675241
-- Ygor Araujo da Silva – 15506033
+- Yago Bueno Costa – 15526071
+- Lucas Puga Agifu – 15639581
+- Rafael Vinicius Nunes – 10751960
+- Pedro Neves Martins – 14603311
 
 ## Conteúdo
 - `rede_neural_CNN.py` – CNN em PyTorch (Conv → ELU → MaxPool) com cabeçote denso (MLP), Early Stopping, variações autorais de teste e extrator HOG (scikit-image).
