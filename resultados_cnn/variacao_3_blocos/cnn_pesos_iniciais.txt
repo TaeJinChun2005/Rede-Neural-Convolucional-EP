@@ -1,8 +1,9 @@
 # Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)
-# - Arthur Jacintho de Oliveira Santos - 15635041
-# - Diogo Leonel dos Santos            - 15580980
-# - Tae Jin Chun                       - 15675241
-# - Ygor Araujo da Silva               - 15506033
+# - Tae Jin Chun          - 15675241
+# - Yago Bueno Costa      - 15526071
+# - Lucas Puga Agifu      - 15639581
+# - Rafael Vinicius Nunes - 10751960
+# - Pedro Neves Martins   - 14603311
 
 Bloco Convolucional 1 - Conv2d (filtros_out=16, canais_in=1, kernel=3x3, pesos_por_filtro=9)
 Filtro 00 | Bias (b_0): -0.039626 | Pesos Kernel: 0.030741 -0.003485 -0.075373 -0.026667 0.042853 0.091644 -0.039798 -0.015331 -0.004073

@@ -1,8 +1,9 @@
 # Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)
-# - Arthur Jacintho de Oliveira Santos - 15635041
-# - Diogo Leonel dos Santos            - 15580980
-# - Tae Jin Chun                       - 15675241
-# - Ygor Araujo da Silva               - 15506033
+# - Tae Jin Chun          - 15675241
+# - Yago Bueno Costa      - 15526071
+# - Lucas Puga Agifu      - 15639581
+# - Rafael Vinicius Nunes - 10751960
+# - Pedro Neves Martins   - 14603311
 # Epoca	Erro_Medio_Treino	Erro_Medio_Validacao	Acuracia_Treino(%)	Acuracia_Validacao(%)
 001	0.158631	0.114635	78.09	83.17
 002	0.118432	0.101318	83.15	84.58

@@ -1,8 +1,9 @@
 # Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)
-# - Arthur Jacintho de Oliveira Santos - 15635041
-# - Diogo Leonel dos Santos            - 15580980
-# - Tae Jin Chun                       - 15675241
-# - Ygor Araujo da Silva               - 15506033
+# - Tae Jin Chun          - 15675241
+# - Yago Bueno Costa      - 15526071
+# - Lucas Puga Agifu      - 15639581
+# - Rafael Vinicius Nunes - 10751960
+# - Pedro Neves Martins   - 14603311
 
 Amostra 00001: Esperada=Ankle boot, Predita=Ankle boot, Confianca=0.9771, Saidas_Rede=[0.0000, 0.0002, 0.0000, 0.0000, 0.0002, 0.0145, 0.0000, 0.0031, 0.0002, 0.9771]
 Amostra 00002: Esperada=Pullover, Predita=Pullover, Confianca=0.9998, Saidas_Rede=[0.0069, 0.0000, 0.9998, 0.0000, 0.0004, 0.0000, 0.0001, 0.0000, 0.0001, 0.0000]

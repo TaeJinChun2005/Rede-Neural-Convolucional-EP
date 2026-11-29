@@ -132,6 +132,9 @@ delta_minimo_early_stopping = 1e-4
 # Dispositivo de processamento: GPU (CUDA), se disponível, ou CPU. Todos os tensores e pesos precisam residir nele
 dispositivo = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
+# Hardware da máquina onde os experimentos foram executados (informado manualmente; ajuste se rodar em outra máquina)
+DESCRICAO_HARDWARE = "CPU AMD Ryzen 5 3500U (4 núcleos / 8 threads, 2,10 GHz base), 12 GB RAM DDR4, sem GPU dedicada (treino em CPU)"
+
 # Identificação oficial do grupo inserida no cabeçalho de todos os artefatos exportados (exigência do enunciado)
 CABECALHO_GRUPO = (
     "# Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)\n"
@@ -735,7 +738,7 @@ def treinar_rede(modelo, loader_treino, loader_val, taxa_aprendizagem, momento, 
 def salvar_hiperparametros(caminho_arquivo, modelo, nome_tarefa, modo_entrada, canais_blocos,
                            taxa_aprend, mom, epocas_max, paciencia, delta_min,
                            qtd_treino, qtd_val, qtd_teste,
-                           epocas_executadas=None, melhor_epoca=None):
+                           epocas_executadas=None, melhor_epoca=None, tempo_treino=None, tempo_teste=None):
     """
     Salva o arquivo contendo os hiperparâmetros finais da arquitetura da CNN (extrator convolucional + cabeçote MLP),
     os hiperparâmetros de inicialização e as configurações de treinamento/validação, mantendo o mesmo padrão
@@ -796,7 +799,16 @@ def salvar_hiperparametros(caminho_arquivo, modelo, nome_tarefa, modo_entrada, c
 
         arquivo.write("--- Configurações de Parada Antecipada (Early Stopping) ---\n")
         arquivo.write(f"Paciência (épocas consecutivas sem melhora na validação): {paciencia}\n")
-        arquivo.write(f"Delta Mínimo (redução mínima no erro de validação): {delta_min}\n")
+        arquivo.write(f"Delta Mínimo (redução mínima no erro de validação): {delta_min}\n\n")
+
+        # Hardware utilizado e tempo gasto, para documentar o custo computacional de cada experimento
+        arquivo.write("--- Hardware Utilizado e Tempo de Execução ---\n")
+        arquivo.write(f"Hardware: {DESCRICAO_HARDWARE}\n")
+        arquivo.write(f"Dispositivo de Processamento do PyTorch: {dispositivo}\n")
+        if tempo_treino is not None:
+            arquivo.write(f"Tempo de Treinamento: {int(tempo_treino // 60)} min e {tempo_treino % 60:.2f} s\n")
+        if tempo_teste is not None:
+            arquivo.write(f"Tempo de Teste: {tempo_teste:.2f} s\n")
 
     print(f"DEBUG: Hiperparâmetros salvos em '{caminho_arquivo}'!")
 
@@ -1276,7 +1288,7 @@ def executar_experimento(nome_pasta, nome_tarefa, X_treino_total, Y_treino_total
         caminho_hiperparametros, modelo, nome_tarefa, modo_entrada, canais_blocos,
         taxa_aprendizagem, momento, epocas, paciencia_early_stopping, delta_minimo_early_stopping,
         qtd_treino=X_treino.shape[0], qtd_val=X_val.shape[0], qtd_teste=X_teste.shape[0],
-        epocas_executadas=epocas_executadas, melhor_epoca=melhor_epoca
+        epocas_executadas=epocas_executadas, melhor_epoca=melhor_epoca, tempo_treino=tempo_total_treino
     )
 
     caminho_pesos_finais = os.path.join(diretorio_saida, "cnn_pesos_finais.txt")
@@ -1307,6 +1319,7 @@ def executar_experimento(nome_pasta, nome_tarefa, X_treino_total, Y_treino_total
         "erro_teste": erro_teste,
         "acuracia_teste": acuracia_teste,
         "historico": historico,
+        "tempo_treino": tempo_total_treino,
     }
 
 
@@ -1350,10 +1363,12 @@ def executar_variacao_camadas(X_treino_total, Y_treino_total, X_teste, Y_teste, 
         arq.write("--- COMPARAÇÃO DO NÚMERO DE CAMADAS DE CONVOLUÇÃO E DE POOLING (FASHION MNIST) ---\n\n")
         arq.write(CABECALHO_GRUPO + "\n")
         arq.write(f"{'Arquitetura':<38}\t{'in_features':<12}\t{'Parametros':<12}\t"
-                  f"{'Melhor_Epoca':<14}\t{'Erro_Teste':<12}\t{'Acuracia_Teste(%)'}\n")
+                  f"{'Melhor_Epoca':<14}\t{'Erro_Teste':<12}\t{'Acuracia_Teste(%)':<18}\t{'Tempo_Treino(s)'}\n")
         for r in resumos:
             arq.write(f"{r['tarefa']:<38}\t{r['in_features']:<12}\t{r['parametros']:<12}\t"
-                      f"{r['melhor_epoca']:<14}\t{r['erro_teste']:<12.6f}\t{r['acuracia_teste']:.2f}\n")
+                      f"{r['melhor_epoca']:<14}\t{r['erro_teste']:<12.6f}\t{r['acuracia_teste']:<18.2f}\t"
+                      f"{r['tempo_treino']:.1f}\n")
+        arq.write(f"\nHardware: {DESCRICAO_HARDWARE}\n")
     print(f"\nDEBUG: Resumo comparativo de camadas salvo em '{caminho_resumo}'!")
 
     # Plota comparação direta das curvas de validação (Erro e Acurácia) das 3 profundidades

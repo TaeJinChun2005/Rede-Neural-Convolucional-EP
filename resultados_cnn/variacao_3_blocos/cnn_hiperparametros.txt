@@ -1,10 +1,11 @@
 --- HIPERPARÂMETROS DA ARQUITETURA, INICIALIZAÇÃO E TREINAMENTO DA REDE NEURAL (CNN) ---
 
 # Identificação do Grupo (EACH-USP | ACH2016 - Inteligência Artificial)
-# - Arthur Jacintho de Oliveira Santos - 15635041
-# - Diogo Leonel dos Santos            - 15580980
-# - Tae Jin Chun                       - 15675241
-# - Ygor Araujo da Silva               - 15506033
+# - Tae Jin Chun          - 15675241
+# - Yago Bueno Costa      - 15526071
+# - Lucas Puga Agifu      - 15639581
+# - Rafael Vinicius Nunes - 10751960
+# - Pedro Neves Martins   - 14603311
 
 --- Identificação da Tarefa e Representação de Entrada ---
 Tarefa Experimental: Multiclasse - 3 Blocos Conv+Pool [16, 32, 64]
@@ -41,3 +42,8 @@ Total de Épocas (Máximo): 15
 --- Configurações de Parada Antecipada (Early Stopping) ---
 Paciência (épocas consecutivas sem melhora na validação): 5
 Delta Mínimo (redução mínima no erro de validação): 0.0001
+
+--- Hardware Utilizado e Tempo de Execução ---
+Hardware: CPU AMD Ryzen 5 3500U (4 núcleos / 8 threads, 2,10 GHz base), 12 GB RAM DDR4, sem GPU dedicada (treino em CPU)
+Dispositivo de Processamento do PyTorch: cpu
+Tempo de Treinamento: 8 min e 44.83 s
